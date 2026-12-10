@@ -1,0 +1,3 @@
+[mcp_servers.mapbox-docs]
+url = "https://mcp-docs.mapbox.com/mcp"
+enabled_tools = ["get_document_tool", "batch_get_documents_tool", "search_mapbox_docs_tool"]

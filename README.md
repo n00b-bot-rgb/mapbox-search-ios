@@ -1,6 +1,6 @@
 [![CircleCI](https://dl.circleci.com/status-badge/img/gh/mapbox/mapbox-search-ios/tree/main.svg?style=shield)](https://dl.circleci.com/status-badge/redirect/gh/mapbox/mapbox-search-ios/tree/main)
 [![Swift version](https://img.shields.io/badge/swift-5.9+-orange.svg?style=flat&logo=swift)](https://developer.apple.com/swift)
-[![iOS version](https://img.shields.io/badge/iOS-12.0+-green.svg?style=flat&logo=apple)](https://developer.apple.com/ios/)
+[![iOS version](https://img.shields.io/badge/iOS-15.0+-green.svg?style=flat&logo=apple)](https://developer.apple.com/ios/)
 [![Xcode version](https://img.shields.io/badge/Xcode-16.0+-DeepSkyBlue.svg?style=flat&logo=xcode&logoColor=lightGray)](https://developer.apple.com/xcode/)
 [![swift-doc](https://img.shields.io/badge/swift--doc-64.94%25-orange?logo=read-the-docs)](https://github.com/SwiftDocOrg/swift-doc)
 # Mapbox Search SDK for iOS
@@ -43,7 +43,7 @@ You can find more documentation at docs.mapbox.com:
 
 ## Requirements
 
-- iOS 12.0 and newer
+- iOS 15.0 and newer for this branch
 - Xcode 16.0 and newer
 - Swift 5.9 and newer
 - Objective-C is not supported
@@ -72,7 +72,7 @@ Stable releases of the Search SDK do **not** require a secret download token. Yo
 Add the MapboxSearch dependency to your Package.swift or use the Xcode > Project settings > Package Dependencies tab.
 ```swift
 dependencies: [
-    .package(url: "https://github.com/mapbox/mapbox-search-ios.git")
+    .package(url: "https://github.com/mapbox/mapbox-search-ios.git", exact: "2.36.1")
 ]
 ```
 
@@ -103,6 +103,14 @@ If you found a bug or want to request a feature [open a github issue](https://gi
     1. Create a new file named `mapbox` or `.mapbox` in your home directory with content of your access token. We also support `.mapbox` file in the repository root folder. MapboxSearchDemoApplication will automatically handle this key and insert it in corresponding place.
     1. Open the Workspace, choose `MapboxSearchDemoApplication` project and select "Info" tab for "MapboxSearchDemoApplication" target. Here you may set your accessToken for `MBXAccessToken` key in "Custom iOS Target Properties" section.
 1. Alternatively, you could provide your accessToken as a parameter to `SearchEngine.init` and other initializers that accept an `accessToken` parameter. Use this approach to deliver your key dynamically and implement a key rotation schedule.
+
+### GitHub Actions
+
+The **iOS snapshot unit tests** workflow runs the existing `Demo` scheme and `UnitTests` plan on a macOS runner. Configure the repository secrets `MAPBOX_DOWNLOADS_TOKEN` (secret token with `Downloads:Read`) and `MAPBOX_PUBLIC_TOKEN` (public app token), then dispatch the workflow from the Actions tab.
+
+### Codex
+
+Codex loads the Mapbox documentation MCP server when you open this checkout as a trusted project. The documentation server needs no Mapbox token. [Mapbox MCP documentation server](https://github.com/mapbox/mcp-server/tree/main/servers/docs)
 
 ## Code of Conduct
 

@@ -1,0 +1,45 @@
+name: iOS snapshot unit tests
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Resolve snapshots and run simulator unit tests
+        env:
+          MAPBOX_DOWNLOADS_TOKEN: ${{ secrets.MAPBOX_DOWNLOADS_TOKEN }}
+          MAPBOX_PUBLIC_TOKEN: ${{ secrets.MAPBOX_PUBLIC_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [[ "$MAPBOX_DOWNLOADS_TOKEN" != sk.* || "$MAPBOX_PUBLIC_TOKEN" != pk.* ]]; then
+            echo '::error::Configure MAPBOX_DOWNLOADS_TOKEN and MAPBOX_PUBLIC_TOKEN in repository secrets.'
+            exit 1
+          fi
+          umask 077
+          trap 'rm -f "$HOME/.netrc" .mapbox' EXIT
+          printf 'machine api.mapbox.com\n  login mapbox\n  password %s\n' "$MAPBOX_DOWNLOADS_TOKEN" > "$HOME/.netrc"
+          printf '%s\n' "$MAPBOX_PUBLIC_TOKEN" > .mapbox
+          unset MAPBOX_DOWNLOADS_TOKEN MAPBOX_PUBLIC_TOKEN
+
+          simulator_id=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          runtimes = json.load(sys.stdin)["devices"]
+          for runtime, devices in runtimes.items():
+              if ".iOS-" in runtime:
+                  for device in devices:
+                      if device["name"].startswith("iPhone "):
+                          print(device["udid"])
+                          sys.exit(0)
+          sys.exit("No available iPhone simulator")
+          ')
+          xcodebuild test -project MapboxSearch.xcodeproj -scheme Demo -testPlan UnitTests \
+            -destination "platform=iOS Simulator,id=$simulator_id" CODE_SIGNING_ALLOWED=NO
