@@ -8,7 +8,7 @@ permissions:
 
 jobs:
   unit-tests:
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
@@ -20,6 +20,7 @@ jobs:
           MAPBOX_PUBLIC_TOKEN: ${{ secrets.MAPBOX_PUBLIC_TOKEN }}
         run: |
           set -euo pipefail
+          xcodebuild -version
           if [[ "$MAPBOX_DOWNLOADS_TOKEN" != sk.* || "$MAPBOX_PUBLIC_TOKEN" != pk.* ]]; then
             echo '::error::Configure MAPBOX_DOWNLOADS_TOKEN and MAPBOX_PUBLIC_TOKEN in repository secrets.'
             exit 1
