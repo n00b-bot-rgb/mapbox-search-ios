@@ -2,7 +2,7 @@ CURRENT_DIR := $(shell pwd)
 PRODUCTS_DIR := $(CURRENT_DIR)/Products
 VERSION ?= $(shell git describe --tags $(shell git rev-list --tags='v*' --max-count=1) --abbrev=0)
 VERSION_STRIPPED ?= $(VERSION:v%=%)
-MARKETING_VERSION := $(shell echo "${VERSION}" | perl -nle 'print $$v if ($$v)=/([0-9]+([.][0-9]+)+)/')
+MARKETING_VERSION = $(shell echo "${VERSION}" | perl -nle 'print $$v if ($$v)=/([0-9]+([.][0-9]+)+)/')
 
 build products ios: generate-xcodeproj
 	$(CURRENT_DIR)/scripts/build.sh
